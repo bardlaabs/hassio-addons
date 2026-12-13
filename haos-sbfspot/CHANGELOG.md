@@ -14,6 +14,9 @@
 - SBFspot is built from a pinned upstream commit (b77f65047e9f4a136a09677838f6b4e5024862ee, the V3.9.12 release plus
   four later fixes, including #735 MQTT_Data key matching) instead of whatever `master` is on build day.
 - No prebuilt container image: Home Assistant builds the app locally from the Dockerfile.
+- Alpine system packages are no longer pinned to exact revisions (the old pins, e.g. `libcurl=8.12.1-r0`, had been
+  removed from the Alpine 3.21 repositories, so the image could no longer be rebuilt). The Alpine release itself
+  (3.21) and the SBFspot source commit stay pinned.
 
 ## ![Release][release-shield-2025-1-0]
 

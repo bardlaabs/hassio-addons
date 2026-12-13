@@ -15,16 +15,16 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # install requirements
 RUN apk update && apk add --no-cache \
-    bluez=5.79-r0 \
-    bluez-dev=5.79-r0 \
-    boost-dev=1.84.0-r2 \
-    curl-dev=8.12.1-r0 \
-    git=2.47.2-r0 \
-    g++=14.2.0-r4 \
-    make=4.4.1-r2 \
-    mariadb-dev=11.4.5-r0\
-    mosquitto-clients=2.0.20-r0 \
-    tzdata=2025a-r0
+    bluez \
+    bluez-dev \
+    boost-dev \
+    curl-dev \
+    git \
+    g++ \
+    make \
+    mariadb-dev \
+    mosquitto-clients \
+    tzdata
            
 # download and build SBFspot
 WORKDIR /tmp
@@ -51,15 +51,15 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 
 RUN apk update && apk add --no-cache \
-    bluez=5.79-r0 \
-    bluez-libs=5.79-r0 \
-    nano=8.2-r0 \
-    libstdc++=14.2.0-r4 \
-    mariadb-common=11.4.5-r0 \
-    mariadb-connector-c=3.3.10-r0 \
-    ncurses-libs=6.5_p20241006-r3 \
-    libcurl=8.12.1-r0 \
-    mosquitto-clients=2.0.20-r0
+    bluez \
+    bluez-libs \
+    nano \
+    libstdc++ \
+    mariadb-common \
+    mariadb-connector-c \
+    ncurses-libs \
+    libcurl \
+    mosquitto-clients
     
     #tzdata=2023c-r1 
     #boost-date_time1.78 
