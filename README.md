@@ -1,3 +1,7 @@
+> **Fork notice:** this is a fork of [habuild/hassio-addons](https://github.com/habuild/hassio-addons) with quieter
+> logging, no spurious MariaDB errors, tolerant date-format handling and a pinned SBFspot build. See
+> `haos-sbfspot/CHANGELOG.md` for details. Original work by HasQT / habuild (Apache-2.0).
+
 [![Release][release-shield]][release] ![Project Stage][project-stage-shield] ![Project Maintenance][maintenance-shield]
 
 # Repository add-on by Habuild

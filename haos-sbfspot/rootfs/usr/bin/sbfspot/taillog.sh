@@ -2,6 +2,10 @@
 
 cd /
 
+# The upload log only exists when PVoutput uploading is configured; stay quiet otherwise.
+_sid="$(bashio::config 'PVoutput_SID')"
+if [ -z "${_sid}" ] || [ "${_sid}" = "null" ]; then exit 0; fi
+
 #---- Create lognow variable
 #  lognow=$(date +%Y%m%d)
 

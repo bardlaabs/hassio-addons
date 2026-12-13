@@ -4,6 +4,17 @@
 
 - bump for SBFspot V3.9.12
 
+## 2025.2.1-bard.1
+
+- Fork of habuild/hassio-addons (original work by HasQT / habuild, Apache-2.0), maintained by bardlaabs.
+- Quiet logging: SBFspot is no longer run with `-v`, and `mosquitto_pub` no longer runs with `-d` (debug).
+- No MariaDB error on every run: when no `SQL_Password` is set, the SQL lines are left out of SBFspot.cfg.
+- `DateTimeFormat` is accepted with or without single quotes (the generated Home Assistant templates need them).
+- The PVoutput upload log is only tailed when `PVoutput_SID` is configured.
+- SBFspot is built from a pinned upstream commit (b77f65047e9f4a136a09677838f6b4e5024862ee, the V3.9.12 release plus
+  four later fixes, including #735 MQTT_Data key matching) instead of whatever `master` is on build day.
+- No prebuilt container image: Home Assistant builds the app locally from the Dockerfile.
+
 ## ![Release][release-shield-2025-1-0]
 
 [release-shield-2025-1-0]: https://img.shields.io/badge/version-2025.1.0-blue.svg

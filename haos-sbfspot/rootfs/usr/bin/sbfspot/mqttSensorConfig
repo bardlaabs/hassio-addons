@@ -5,6 +5,16 @@
 set -e
 CONFIG_PATH=/data/options.json
 
+# The Home Assistant template needs the format in exactly one pair of single quotes,
+# e.g. timestamp_custom('%m/%d/%Y %H:%M:%S'). Accept the option with or without them.
+sbf_date_format() {
+    local f
+    f="$(bashio::config 'DateTimeFormat' '%H:%M:%S %d/%m/%Y')"
+    if [ -z "$f" ] || [ "$f" = "null" ]; then f='%H:%M:%S %d/%m/%Y'; fi
+    f="${f#\'}"; f="${f%\'}"
+    printf "'%s'" "$f"
+}
+
 PLANTNAME="$(bashio::config 'Plantname')"
 MQTT_Host="$(bashio::config 'MQTT_Host' 'core-mosquitto')"
 MQTT_User="$(bashio::config 'MQTT_User')"
@@ -13,7 +23,7 @@ MQTT_Topic="$(bashio::config 'MQTT_Topic')"
 MQTT_Data="$(bashio::config 'MQTT_Data')"
 #  arg="$(jq --raw-output '.MQTT_Data' /data/options.json | tr ',' '\n')"
 
-ts="$(bashio::config 'DateTimeFormat' '%H:%M:%S %d/%m/%Y')"
+ts="$(sbf_date_format)"
 
 bashio::log.magenta "$PLANTNAME"
 bashio::log.red "${MQTT_Host}"
@@ -189,7 +199,7 @@ value='InvTime'
    UoM=
    EnabDef='true' 
    ent_cat='diagnostic'
-   ts="$(bashio::config 'DateTimeFormat')"
+   ts="$(sbf_date_format)"
    
    bashio::log.info Setting Up "$value"
    
@@ -208,7 +218,7 @@ value='SunRise'
    UoM=
    EnabDef='true'
    ent_cat=
-   ts="$(bashio::config 'DateTimeFormat')"
+   ts="$(sbf_date_format)"
    
    bashio::log.info Setting Up "$value"
    
@@ -227,7 +237,7 @@ value='SunSet'
    UoM=
    EnabDef='true' 
    ent_cat=
-   ts="$(bashio::config 'DateTimeFormat')"
+   ts="$(sbf_date_format)"
    
    bashio::log.info Setting Up "$value"
    
@@ -919,7 +929,7 @@ if [[ " ${array[*]} " =~ " $value " ]]; then
    UoM=
    EnabDef='true' 
    ent_cat=
-   ts="$(bashio::config 'DateTimeFormat')"
+   ts="$(sbf_date_format)"
    
    bashio::log.info Setting Up "$value"
    
@@ -938,7 +948,7 @@ if [[ " ${array[*]} " =~ " $value " ]]; then
    UoM=
    EnabDef='true' 
    ent_cat=
-   ts="$(bashio::config 'DateTimeFormat')"
+   ts="$(sbf_date_format)"
    
    bashio::log.info Setting Up "$value"
    
