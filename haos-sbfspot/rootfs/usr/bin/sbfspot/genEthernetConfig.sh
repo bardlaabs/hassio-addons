@@ -54,11 +54,6 @@ CONFIG_LOGLEVEL="$(bashio::config 'LogLevel' 'info')"
 CONFIG_PVOUTPUT_SID="$(bashio::config 'PVoutput_SID' '0123456789:12345')"
 CONFIG_PVOUTPUT_KEY="$(bashio::config 'PVoutput_Key' 'fake9364fake4545afke834fake')"
 
-# No SQL password configured: leave the SQL lines out of SBFspot.cfg, so SBFspot does not
-# try (and fail) to reach a MariaDB on every run. MQTT publishing does not need a database.
-SQL_OFF=''
-if [ -z "${CONFIG_SQL_PASSWORD}" ] || [ "${CONFIG_SQL_PASSWORD}" = "null" ]; then SQL_OFF='#'; fi
-
 cat > "$CFG_PATH" <<EOL
 ################################################################################
 #                     ____  ____  _____                _   
@@ -234,11 +229,11 @@ CSV_Spot_WebboxHeader=$CONFIG_CSV_SPOT_WEBBOXHEADER
 #SQL_Database=/home/pi/smadata/SBFspot.db
 
 # MySQL
-${SQL_OFF}SQL_Database=$CONFIG_SQL_DATABASE
-${SQL_OFF}SQL_Hostname=$CONFIG_SQL_HOSTNAME
-${SQL_OFF}SQL_Port=$CONFIG_SQL_PORT
-${SQL_OFF}SQL_Username=$CONFIG_SQL_USERNAME
-${SQL_OFF}SQL_Password=$CONFIG_SQL_PASSWORD
+SQL_Database=$CONFIG_SQL_DATABASE
+SQL_Hostname=$CONFIG_SQL_HOSTNAME
+SQL_Port=$CONFIG_SQL_PORT
+SQL_Username=$CONFIG_SQL_USERNAME
+SQL_Password=$CONFIG_SQL_PASSWORD
 
 #########################
 ###   MQTT Settings   ###

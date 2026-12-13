@@ -1,6 +1,6 @@
 ---
 name: HAOS-SBFspot (quiet)
-version: 2025.2.1-bard.1
+version: 2025.2.1-bard.2
 slug: haos-sbfspot
 description: Manage SBFspot with a simple interface
 url: "https://github.com/bardlaabs/hassio-addons/tree/main/haos-sbfspot"

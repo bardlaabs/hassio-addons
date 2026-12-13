@@ -1,0 +1,11 @@
+#!/bin/bash
+# Run SBFspot. When no SQL password is configured there is no database to talk to, so add -nosql:
+# SBFspot otherwise tries to open a MariaDB on every run and logs "Can't open MySQL db".
+# (SBF_OPTIONS and SBF_DIR can be overridden for testing.)
+opts="${SBF_OPTIONS:-/data/options.json}"
+dir="${SBF_DIR:-/usr/bin/sbfspot}"
+sqlpw="$(jq -r '.SQL_Password // ""' "$opts" 2>/dev/null)"
+if [ -z "$sqlpw" ] || [ "$sqlpw" = "null" ]; then
+    exec "$dir/SBFspot" -nosql "$@"
+fi
+exec "$dir/SBFspot" "$@"

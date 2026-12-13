@@ -4,19 +4,23 @@
 
 - bump for SBFspot V3.9.12
 
-## 2025.2.1-bard.1
+## 2025.2.1-bard.2
 
 - Fork of habuild/hassio-addons (original work by HasQT / habuild, Apache-2.0), maintained by bardlaabs.
 - Quiet logging: SBFspot is no longer run with `-v`, and `mosquitto_pub` no longer runs with `-d` (debug).
-- No MariaDB error on every run: when no `SQL_Password` is set, the SQL lines are left out of SBFspot.cfg.
+- No MariaDB error on every run: when no `SQL_Password` is set, SBFspot is started with `-nosql`
+  (new wrapper `run-sbfspot`). Without that flag SBFspot opens a database connection on every run.
+- The PVoutput upload daemon is only started when `PVoutput_SID` is set (new wrapper `start-upload`). With it empty,
+  the generated SBFspotUpload.cfg was invalid ("Syntax error on line 34") and the daemon failed at every start.
+  The upload log is likewise only tailed when `PVoutput_SID` is set.
 - `DateTimeFormat` is accepted with or without single quotes (the generated Home Assistant templates need them).
-- The PVoutput upload log is only tailed when `PVoutput_SID` is configured.
-- SBFspot is built from a pinned upstream commit (b77f65047e9f4a136a09677838f6b4e5024862ee, the V3.9.12 release plus
-  four later fixes, including #735 MQTT_Data key matching) instead of whatever `master` is on build day.
-- No prebuilt container image: Home Assistant builds the app locally from the Dockerfile.
+- SBFspot is built from the pinned upstream release V3.9.12 (commit 2d9d3b191edc23b08b1ac4545961132d79b53c69)
+  instead of whatever `master` is on build day. Upstream has four later commits (including #735, MQTT_Data key
+  matching); they are not included because they are not part of a release.
 - Alpine system packages are no longer pinned to exact revisions (the old pins, e.g. `libcurl=8.12.1-r0`, had been
   removed from the Alpine 3.21 repositories, so the image could no longer be rebuilt). The Alpine release itself
   (3.21) and the SBFspot source commit stay pinned.
+- No prebuilt container image: Home Assistant builds the app locally from the Dockerfile.
 
 ## ![Release][release-shield-2025-1-0]
 

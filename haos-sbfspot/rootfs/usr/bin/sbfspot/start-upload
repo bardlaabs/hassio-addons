@@ -1,0 +1,11 @@
+#!/bin/bash
+# Start the PVoutput upload daemon only when PVoutput is configured. With PVoutput_SID empty the generated
+# SBFspotUpload.cfg is invalid and the daemon just fails with "Syntax error on line 34" at every start.
+# (SBF_OPTIONS and SBF_DIR can be overridden for testing.)
+opts="${SBF_OPTIONS:-/data/options.json}"
+dir="${SBF_DIR:-/usr/bin/sbfspot}"
+sid="$(jq -r '.PVoutput_SID // ""' "$opts" 2>/dev/null)"
+if [ -z "$sid" ] || [ "$sid" = "null" ]; then
+    exit 0
+fi
+exec "$dir/SBFspotUploadDaemon" -c "$dir/SBFspotUpload.cfg"
